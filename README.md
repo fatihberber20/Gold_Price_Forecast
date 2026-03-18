@@ -1,73 +1,82 @@
-#Gold Price Prediction Using Linear Regression
+# Filo Takip - Mobil Filo Yönetim Uygulaması
 
-This project provides a predictive analysis of gold prices based on the EUR/USD exchange rate using Linear Regression. Leveraging a dataset with various financial indicators, the project seeks to establish the relationship between currency exchange rates and commodity prices, specifically gold.
+Flutter ile geliştirilmiş kapsamlı bir mobil filo takip uygulaması.
 
-#Table of Contents
+## Özellikler
 
-Introduction
-Dataset Description
-Project Workflow
-Features and Target Variable
-Model Evaluation
-Conclusion
-License
+### Araç Konum Takibi (GPS)
+- Araçların harita üzerinde gerçek zamanlı konumu
+- Araç durumu (Aktif, Boşta, Bakımda, Çevrimdışı)
+- Hız ve son konum güncellemesi
 
-#Introduction
+### Sürücü Yönetimi
+- Sürücü listesi ve profil bilgileri
+- Durum takibi (Müsait, Sürüyor, Görev Dışı, İzinde)
+- Ehliyet bilgileri ve geçerlilik kontrolü
+- Performans istatistikleri (sefer sayısı, km, puan)
 
-The Gold Price Prediction project is designed to help users predict gold prices by analyzing fluctuations in the EUR/USD exchange rate. This project can be valuable for financial analysts, data scientists, and anyone interested in the interplay between currency exchange rates and commodity values.
+### Rota Planlama
+- Rota oluşturma ve yönetimi
+- Çoklu durak desteği
+- Gerçek zamanlı ilerleme takibi
+- Tahmini varış süreleri
 
-#Dataset Description
+### Yakıt & Bakım Takibi
+- Yakıt dolum kayıtları ve grafikler
+- Bakım planlama ve takibi
+- Geciken bakım uyarıları
+- Maliyet raporları
 
-The dataset, gld_price_data.csv, contains records of daily gold prices along with financial indicators that provide context on global economic conditions. It is structured with the following columns:
+## Teknik Yapı
 
-Date: Date of the record
-SPX: S&P 500 index value
-GLD: Gold price per ounce in USD (target variable)
-USO: United States Oil Fund price, an indicator of oil prices
-SLV: Price of silver per ounce
-EUR/USD: Daily exchange rate between the Euro and U.S. Dollar
-Project Workflow
-This project follows a systematic approach:
+```
+lib/
+├── main.dart                  # Uygulama başlangıç noktası
+├── models/
+│   ├── vehicle.dart           # Araç veri modeli
+│   ├── driver.dart            # Sürücü veri modeli
+│   ├── route_model.dart       # Rota veri modeli
+│   └── maintenance.dart       # Bakım & yakıt modelleri
+├── providers/
+│   └── fleet_provider.dart    # State yönetimi (Provider)
+├── screens/
+│   ├── dashboard_screen.dart  # Ana sayfa
+│   ├── map_screen.dart        # Harita ekranı
+│   ├── drivers_screen.dart    # Sürücüler
+│   ├── routes_screen.dart     # Rotalar
+│   └── maintenance_screen.dart # Bakım & Yakıt
+└── widgets/
+    ├── stat_card.dart         # İstatistik kartı
+    └── vehicle_card.dart      # Araç kartı
+```
 
-#Data Loading:
+## Kullanılan Teknolojiler
 
-Loading and initial inspection of the dataset to understand its structure.
+- **Flutter** - Cross-platform mobil geliştirme
+- **Provider** - State yönetimi
+- **Google Maps Flutter** - Harita entegrasyonu
+- **Geolocator** - GPS konum servisi
+- **FL Chart** - Grafik ve istatistikler
+- **Intl** - Tarih/saat formatları (Türkçe)
 
-#Data Splitting:
+## Kurulum
 
-Splitting the data into training and testing sets to evaluate the model’s performance.
+```bash
+flutter pub get
+flutter run
+```
 
-#Modeling:
+### Android İzinleri
+- `ACCESS_FINE_LOCATION` - GPS konum
+- `ACCESS_COARSE_LOCATION` - Ağ konum
+- `INTERNET` - API bağlantısı
 
-Applying Linear Regression to predict GLD (gold prices) based on EUR/USD (exchange rates).
+## Ekranlar
 
-#Prediction and Visualization:
-
-Visualizing the model’s predictions on both training and testing data for insights into performance.
-
-#Evaluation:
-
-Calculating performance metrics to gauge the accuracy of predictions.
-
-#Features and Target Variable
-
-#Feature
-
-EUR/USD: The exchange rate between the Euro and U.S. Dollar, used as the independent variable for predicting gold prices.
-
-#Target Variable
-
-GLD: The price of gold per ounce in USD, used as the dependent variable.
-
-#Model Evaluation
-The model’s performance is assessed using the following metrics:
-
-R² Score: Measures the proportion of variance in gold prices explained by the EUR/USD rate.
-Mean Absolute Error (MAE): Represents the average absolute error between predicted and actual values.
-Mean Squared Error (MSE): Calculates the average of squared differences between predictions and actual values.
-Median Absolute Error (MedAE): Indicates the median of absolute errors, less affected by outliers.
-Explained Variance Score (EVS): Indicates the proportion of variance explained by the model.
-
-#Conclusion
-
-The Gold Price Prediction project highlights how currency exchange rates can impact gold prices, providing insights into the relationship between global financial indicators and commodity markets. This project serves as a foundational model for further analysis in financial forecasting and trend prediction.
+| Ekran | Açıklama |
+|-------|----------|
+| Dashboard | Genel istatistikler, araç listesi, maliyet özeti |
+| Harita | Araçların gerçek zamanlı harita görünümü |
+| Sürücüler | Sürücü listesi ve detay bilgileri |
+| Rotalar | Aktif, planlanan ve tamamlanan rotalar |
+| Bakım & Yakıt | Servis takibi ve yakıt kayıtları |
